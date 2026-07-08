@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TaskFlow - Task Management System</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+<!-- Navbar -->
+
+<header>
+
+<div class="logo">
+🚀 TaskFlow
+</div>
+
+<nav>
+<button onclick="showPage('dashboard')">Dashboard</button>
+<button onclick="showPage('tasks')">Tasks</button>
+<button onclick="showPage('team')">Team</button>
+<button onclick="logout()">Logout</button>
+</nav>
+
+</header>
+
+
+
+<!-- Authentication -->
+
+<section id="auth">
+
+
+<div class="auth-box">
+
+<h2>TaskFlow Login</h2>
+
+
+<input 
+id="loginEmail"
+type="email"
+placeholder="Email">
+
+
+<input 
+id="loginPassword"
+type="password"
+placeholder="Password">
+
+
+<button onclick="login()">
+Login
+</button>
+
+
+
+<h3>Create Account</h3>
+
+
+<input 
+id="regName"
+placeholder="Full Name">
+
+
+<input 
+id="regEmail"
+type="email"
+placeholder="Email">
+
+
+<input 
+id="regPassword"
+type="password"
+placeholder="Password">
+
+
+<select id="regRole">
+
+<option value="Member">
+Member
+</option>
+
+<option value="Manager">
+Manager
+</option>
+
+<option value="Admin">
+Admin
+</option>
+
+</select>
+
+
+<button onclick="register()">
+Register
+</button>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<!-- Dashboard -->
+
+
+<section id="dashboard" class="page">
+
+
+<h1>
+Dashboard
+</h1>
+
+
+<div class="stats">
+
+
+<div class="card">
+<h2 id="totalTasks">
+0
+</h2>
+<p>Total Tasks</p>
+</div>
+
+
+<div class="card">
+<h2 id="completedTasks">
+0
+</h2>
+<p>Completed</p>
+</div>
+
+
+
+<div class="card">
+<h2 id="pendingTasks">
+0
+</h2>
+<p>Pending</p>
+</div>
+
+
+
+<div class="card">
+<h2 id="highTasks">
+0
+</h2>
+<p>High Priority</p>
+</div>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+<!-- Tasks -->
+
+
+<section id="tasks" class="page">
+
+
+<h1>
+Task Management
+</h1>
+
+
+
+<div class="task-form">
+
+
+<input 
+id="taskTitle"
+placeholder="Task title">
+
+
+<textarea 
+id="taskDescription"
+placeholder="Task description">
+</textarea>
+
+
+<select id="taskPriority">
+
+<option>
+Low
+</option>
+
+<option>
+Medium
+</option>
+
+<option>
+High
+</option>
+
+</select>
+
+
+
+
+<select id="taskStatus">
+
+<option>
+Pending
+</option>
+
+<option>
+In Progress
+</option>
+
+<option>
+Completed
+</option>
+
+
+</select>
+
+
+
+
+<input 
+id="taskDate"
+type="date">
+
+
+
+<input 
+id="taskAssign"
+placeholder="Assign to">
+
+
+
+<button onclick="addTask()">
+Add Task
+</button>
+
+
+</div>
+
+
+
+
+<div class="filter">
+
+
+<input 
+id="search"
+placeholder="Search task..."
+onkeyup="displayTasks()">
+
+
+
+<select 
+id="filterStatus"
+onchange="displayTasks()">
+
+
+<option value="All">
+All Status
+</option>
+
+
+<option>
+Pending
+</option>
+
+
+<option>
+In Progress
+</option>
+
+
+<option>
+Completed
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+<div id="taskContainer">
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+<!-- Team -->
+
+<section id="team" class="page">
+
+
+<h1>
+Team Collaboration
+</h1>
+
+
+
+<div class="team-form">
+
+
+<input 
+id="memberName"
+placeholder="Member name">
+
+
+<input 
+id="memberEmail"
+placeholder="Member email">
+
+
+<select id="memberRole">
+
+<option>
+Member
+</option>
+
+<option>
+Manager
+</option>
+
+<option>
+Admin
+</option>
+
+
+</select>
+
+
+<button onclick="addMember()">
+Add Member
+</button>
+
+
+</div>
+
+
+
+<div id="teamContainer">
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<script src="script.js"></script>
+
+
+</body>
+</html>
